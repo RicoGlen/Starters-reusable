@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Check, ArrowRight } from "lucide-react";
-import type { Service } from "@/lib/content";
+import { ArrowRight, Check } from "lucide-react";
+import { SERVICES_SECTION, type Service } from "@/lib/content";
 
 interface ServiceCardProps {
   service: Service;
@@ -12,21 +12,21 @@ interface ServiceCardProps {
 
 const TIER_VARS: Record<string, string> = {
   amber: "var(--c-amber)",
-  blue:  "var(--c-blue)",
-  sage:  "var(--c-sage)",
+  blue: "var(--c-blue)",
+  sage: "var(--c-sage)",
 };
 
 const TIER_SOFT_VARS: Record<string, string> = {
   amber: "var(--c-amber-soft)",
-  blue:  "var(--c-blue-soft)",
-  sage:  "var(--c-sage-soft)",
+  blue: "var(--c-blue-soft)",
+  sage: "var(--c-sage-soft)",
 };
 
 export function ServiceCard({ service, index }: ServiceCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
-  const color     = TIER_VARS[service.tier]     ?? "var(--c-amber)";
+  const color = TIER_VARS[service.tier] ?? "var(--c-amber)";
   const colorSoft = TIER_SOFT_VARS[service.tier] ?? "var(--c-amber-soft)";
 
   return (
@@ -35,7 +35,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
       className={`service-card${service.featured ? " service-card--featured" : ""}`}
       style={
         {
-          "--tier-color":      color,
+          "--tier-color": color,
           "--tier-color-soft": colorSoft,
         } as React.CSSProperties
       }
@@ -47,7 +47,6 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
         delay: index * 0.1,
       }}
     >
-      {/* color bar top */}
       <div className="service-card__bar" aria-hidden />
 
       <div className="service-card__head">
@@ -55,9 +54,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
           <span className="service-card__idx">{service.idx}</span>
           <span className="service-card__timeline">{service.timeline}</span>
         </div>
-        {service.badge && (
-          <span className="service-card__badge">{service.badge}</span>
-        )}
+        {service.badge && <span className="service-card__badge">{service.badge}</span>}
       </div>
 
       <h3 className="service-card__name">{service.name}</h3>
@@ -73,7 +70,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
       </ul>
 
       <a href="#contact" className="service-card__cta">
-        Meer info
+        {SERVICES_SECTION.cardCtaLabel}
         <ArrowRight size={14} aria-hidden />
       </a>
     </motion.div>

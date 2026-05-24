@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { INDUSTRIES, INDUSTRIES_SECTION } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
-import { INDUSTRIES } from "@/lib/content";
 
 export function Industries() {
   const ref = useRef<HTMLDivElement>(null);
@@ -13,9 +13,9 @@ export function Industries() {
     <section className="industries" id="sectoren" ref={ref}>
       <div className="section-inner">
         <SectionHeading
-          eyebrow="Sectoren"
-          title="Wij werken voor"
-          sub="Van lokale ondernemers tot groeiende scale-ups — wij snappen jouw markt."
+          eyebrow={INDUSTRIES_SECTION.eyebrow}
+          title={INDUSTRIES_SECTION.title}
+          sub={INDUSTRIES_SECTION.sub}
           centered
         />
 
@@ -33,7 +33,9 @@ export function Industries() {
                 delay: 0.04 + i * 0.07,
               }}
             >
-              <span className="industry-card__icon" aria-hidden>{item.icon}</span>
+              <span className="industry-card__icon" aria-hidden>
+                {item.icon}
+              </span>
               <span className="industry-card__label">{item.label}</span>
               <span className="industry-card__sub">{item.sub}</span>
             </motion.div>

@@ -1,53 +1,52 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { useInView, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { Send } from "lucide-react";
+import { CONTACT_INFO, CONTACT_SECTION } from "@/lib/content";
+import { siteConfig } from "@/lib/site-config";
 import { SectionHeading } from "./SectionHeading";
-import { CONTACT_INFO, CONTACT_OPTIONS } from "@/lib/content";
 
 export function ContactSection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [sent, setSent] = useState(false);
 
-  function toggleOption(k: string) {
+  function toggleOption(option: string) {
     setSelected((prev) => {
       const next = new Set(prev);
-      if (next.has(k)) {
-        next.delete(k);
+      if (next.has(option)) {
+        next.delete(option);
       } else {
-        next.add(k);
+        next.add(option);
       }
       return next;
     });
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setSent(true);
   }
 
   const metaItems = [
-    { label: "Studio",    value: CONTACT_INFO.studio },
-    { label: "Reactie",   value: CONTACT_INFO.response },
-    { label: "Werkgebied",value: CONTACT_INFO.werkgebied },
-    { label: "Talen",     value: CONTACT_INFO.languages },
+    { label: "Studio", value: CONTACT_INFO.studio },
+    { label: "Reactie", value: CONTACT_INFO.response },
+    { label: "Werkgebied", value: CONTACT_INFO.werkgebied },
+    { label: "Talen", value: CONTACT_INFO.languages },
   ];
 
   return (
     <section className="contact" id="contact" ref={ref}>
       <div className="section-inner">
         <SectionHeading
-          eyebrow="Contact"
-          title="Start jouw project"
-          sub="Vertel ons over jouw bedrijf en wensen. We reageren binnen één werkdag."
+          eyebrow={CONTACT_SECTION.eyebrow}
+          title={CONTACT_SECTION.title}
+          sub={CONTACT_SECTION.sub}
         />
 
         <div className="contact__layout">
-          {/* meta sidebar */}
           <motion.aside
             className="contact__meta"
             initial={{ opacity: 0, x: -24 }}
@@ -59,18 +58,19 @@ export function ContactSection() {
                 <span className="contact__meta-label">{label}</span>
                 <span className="contact__meta-value">
                   {value.split("\n").map((line, i) => (
-                    <span key={i} style={{ display: "block" }}>{line}</span>
+                    <span key={i} style={{ display: "block" }}>
+                      {line}
+                    </span>
                   ))}
                 </span>
               </div>
             ))}
 
-            <a href={`mailto:${CONTACT_INFO.email}`} className="contact__email">
-              {CONTACT_INFO.email}
+            <a href={`mailto:${siteConfig.brand.email}`} className="contact__email">
+              {siteConfig.brand.email}
             </a>
           </motion.aside>
 
-          {/* form */}
           <motion.div
             className="contact__form-wrap"
             initial={{ opacity: 0, x: 24 }}
@@ -79,26 +79,23 @@ export function ContactSection() {
           >
             {sent ? (
               <div className="contact__success">
-                <p className="contact__success-title">Bericht ontvangen!</p>
-                <p className="contact__success-sub">
-                  We nemen binnen één werkdag contact met je op.
-                </p>
+                <p className="contact__success-title">{CONTACT_SECTION.successTitle}</p>
+                <p className="contact__success-sub">{CONTACT_SECTION.successSub}</p>
               </div>
             ) : (
               <form className="contact__form" onSubmit={handleSubmit} noValidate>
-                {/* interest options */}
                 <fieldset className="contact__fieldset">
-                  <legend className="contact__legend">Ik ben geïnteresseerd in</legend>
+                  <legend className="contact__legend">{CONTACT_SECTION.optionsLegend}</legend>
                   <div className="contact__options">
-                    {CONTACT_OPTIONS.map((opt) => (
+                    {CONTACT_SECTION.options.map((option) => (
                       <button
-                        key={opt}
+                        key={option}
                         type="button"
-                        className={`contact__option${selected.has(opt) ? " contact__option--active" : ""}`}
-                        onClick={() => toggleOption(opt)}
-                        aria-pressed={selected.has(opt)}
+                        className={`contact__option${selected.has(option) ? " contact__option--active" : ""}`}
+                        onClick={() => toggleOption(option)}
+                        aria-pressed={selected.has(option)}
                       >
-                        {opt}
+                        {option}
                       </button>
                     ))}
                   </div>
@@ -106,49 +103,49 @@ export function ContactSection() {
 
                 <div className="contact__row">
                   <label className="contact__field">
-                    <span className="contact__field-label">Naam</span>
+                    <span className="contact__field-label">{CONTACT_SECTION.fields.name}</span>
                     <input
                       type="text"
                       name="name"
-                      placeholder="Jouw naam"
+                      placeholder={CONTACT_SECTION.placeholders.name}
                       required
                       className="contact__input"
                     />
                   </label>
                   <label className="contact__field">
-                    <span className="contact__field-label">Bedrijf</span>
+                    <span className="contact__field-label">{CONTACT_SECTION.fields.company}</span>
                     <input
                       type="text"
                       name="company"
-                      placeholder="Bedrijfsnaam (optioneel)"
+                      placeholder={CONTACT_SECTION.placeholders.company}
                       className="contact__input"
                     />
                   </label>
                 </div>
 
                 <label className="contact__field">
-                  <span className="contact__field-label">E-mailadres</span>
+                  <span className="contact__field-label">{CONTACT_SECTION.fields.email}</span>
                   <input
                     type="email"
                     name="email"
-                    placeholder="jouw@email.nl"
+                    placeholder={CONTACT_SECTION.placeholders.email}
                     required
                     className="contact__input"
                   />
                 </label>
 
                 <label className="contact__field">
-                  <span className="contact__field-label">Bericht</span>
+                  <span className="contact__field-label">{CONTACT_SECTION.fields.message}</span>
                   <textarea
                     name="message"
                     rows={4}
-                    placeholder="Vertel ons over jouw project…"
+                    placeholder={CONTACT_SECTION.placeholders.message}
                     className="contact__input contact__textarea"
                   />
                 </label>
 
                 <button type="submit" className="btn btn--primary contact__submit">
-                  Verstuur aanvraag
+                  {CONTACT_SECTION.submitLabel}
                   <Send size={16} aria-hidden />
                 </button>
               </form>

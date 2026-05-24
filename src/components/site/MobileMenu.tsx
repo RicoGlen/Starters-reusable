@@ -2,10 +2,11 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { GlericLogo } from "@/components/brand/GlericLogo";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { siteConfig } from "@/lib/site-config";
 
 interface MobileMenuProps {
-  links: { href: string; label: string }[];
+  links: ReadonlyArray<{ href: string; label: string }>;
   open: boolean;
   onClose: () => void;
 }
@@ -15,7 +16,6 @@ export function MobileMenu({ links, open, onClose }: MobileMenuProps) {
     <AnimatePresence>
       {open && (
         <>
-          {/* backdrop */}
           <motion.div
             className="mobile-menu__backdrop"
             initial={{ opacity: 0 }}
@@ -25,7 +25,6 @@ export function MobileMenu({ links, open, onClose }: MobileMenuProps) {
             aria-hidden
           />
 
-          {/* panel */}
           <motion.div
             className="mobile-menu"
             role="dialog"
@@ -37,7 +36,7 @@ export function MobileMenu({ links, open, onClose }: MobileMenuProps) {
             transition={{ type: "spring", stiffness: 320, damping: 36 }}
           >
             <div className="mobile-menu__head">
-              <GlericLogo variant="wordmark" tone="light" style={{ height: 24, width: "auto" }} />
+              <BrandLogo tone="light" compact />
               <button
                 className="mobile-menu__close"
                 onClick={onClose}
@@ -65,7 +64,7 @@ export function MobileMenu({ links, open, onClose }: MobileMenuProps) {
 
             <div className="mobile-menu__foot">
               <a href="#contact" className="btn btn--primary" onClick={onClose}>
-                Start jouw project
+                {siteConfig.navigation.ctaLabel}
               </a>
             </div>
           </motion.div>

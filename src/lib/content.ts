@@ -1,215 +1,252 @@
-// ─── Hero ──────────────────────────────────────────────────────────────────
 export const HERO = {
-  headline1:         "Premium websites",
-  headline2:         "voor",
-  headlineHighlight: "Nederlandse bedrijven",
-  headline3:         "die opvallen.",
-  sub:               "Gleric Studio bouwt snelle, moderne en conversiegerichte websites voor ambitieuze Nederlandse bedrijven. Vaste prijs. Geen verrassingen.",
+  eyebrow: "Premium web studio | Nederland",
+  headline1: "Websites die",
+  headline2: "jouw",
+  headlineHighlight: "bedrijf online",
+  headline3: "sterker maken.",
+  sub:
+    "Gebruik deze starter als basis voor snelle, moderne en conversiegerichte websites voor nieuwe klanten. Pas merk, aanbod en content aan per project.",
   bullets: [
-    "Vanaf €699 — vaste prijs",
-    "Oplevering in 2 – 5 weken",
-    "Mobile-first & razendsnel",
-    "Zelf bewerkbaar (optioneel)",
+    "Herbruikbare basis voor nieuwe klantsites",
+    "Snelle lancering met vaste structuur",
+    "Mobile-first en performancegericht",
+    "Eenvoudig aan te passen per branche",
   ],
-  cta1: "Start jouw website",
-  cta2: "Zo werken we",
+  cta1: "Plan een kennismaking",
+  cta2: "Bekijk de aanpak",
 };
 
-// ─── Trust pills ───────────────────────────────────────────────────────────
-export const TRUST_PILLS = [
-  { text: "Vaste, transparante prijs",          color: "var(--c-amber)" },
-  { text: "Oplevering in 2 – 5 weken",          color: "var(--c-blue)"  },
-  { text: "Mobile-first & Core Web Vitals",     color: "var(--c-sage)"  },
-  { text: "100% Nederlandstalige communicatie", color: "var(--c-rose)"  },
-  { text: "Persoonlijk contact — altijd",       color: "var(--c-amber)" },
-  { text: "SEO-klaar uit de doos",              color: "var(--c-blue)"  },
-  { text: "Zelf bewerkbaar via CMS",            color: "var(--c-sage)"  },
-];
+export const TRUST = {
+  eyebrow: "Waarom dit een sterke starter is",
+  pills: [
+    { text: "Modulaire homepage-secties", color: "var(--c-amber)" },
+    { text: "Snelle doorvertaling naar nieuwe merken", color: "var(--c-blue)" },
+    { text: "Mobile-first en Core Web Vitals gericht", color: "var(--c-sage)" },
+    { text: "Heldere contentstructuur voor sales en SEO", color: "var(--c-rose)" },
+    { text: "Centrale config voor merk en navigatie", color: "var(--c-amber)" },
+    { text: "Makkelijk uit te breiden per klant", color: "var(--c-blue)" },
+  ],
+};
 
-// ─── Services ──────────────────────────────────────────────────────────────
+export const SERVICES_SECTION = {
+  eyebrow: "Pakketten",
+  title: "Kies de juiste basis",
+  sub:
+    "Van een compacte starter-site tot een uitgebreid maatwerk traject, allemaal vanuit dezelfde herbruikbare fundering.",
+  cardCtaLabel: "Meer info",
+};
+
 export interface Service {
-  idx:      string;
-  name:     string;
-  tier:     "amber" | "blue" | "sage";
+  idx: string;
+  name: string;
+  tier: "amber" | "blue" | "sage";
   timeline: string;
-  price:    string;
+  price: string;
   featured: boolean;
-  badge:    string | null;
+  badge: string | null;
   included: string[];
 }
 
 export const SERVICES: Service[] = [
   {
-    idx:      "01",
-    name:     "Starter",
-    tier:     "amber",
-    timeline: "4 – 5 dagen",
-    price:    "Vanaf €699",
+    idx: "01",
+    name: "Starter",
+    tier: "amber",
+    timeline: "4-7 dagen",
+    price: "Vanaf EUR 699",
     featured: false,
-    badge:    null,
+    badge: null,
     included: [
       "Tot 5 pagina's",
       "Responsief ontwerp",
       "Contactformulier",
       "Basis-SEO setup",
-      "Google Analytics",
+      "Analytics-klaar",
       "1 revisieronde",
     ],
   },
   {
-    idx:      "02",
-    name:     "Business",
-    tier:     "blue",
-    timeline: "3 – 5 weken",
-    price:    "Vanaf €1.500",
+    idx: "02",
+    name: "Business",
+    tier: "blue",
+    timeline: "2-4 weken",
+    price: "Vanaf EUR 1.500",
     featured: true,
-    badge:    "Meest gekozen",
+    badge: "Meest gekozen",
     included: [
       "Tot 12 pagina's",
       "Maatwerk design",
-      "CMS (zelf bewerken)",
-      "Uitgebreide SEO",
+      "CMS of bewerkbare content",
+      "Uitgebreide SEO setup",
       "Conversie-optimalisatie",
       "2 revisierondes",
-      "3 maanden Care+ gratis",
+      "Support na livegang",
     ],
   },
   {
-    idx:      "03",
-    name:     "Premium",
-    tier:     "sage",
-    timeline: "5 – 8 weken",
-    price:    "Prijs op aanvraag",
+    idx: "03",
+    name: "Premium",
+    tier: "sage",
+    timeline: "4-8 weken",
+    price: "Prijs op aanvraag",
     featured: false,
-    badge:    null,
+    badge: null,
     included: [
       "Onbeperkt pagina's",
       "Volledig maatwerk",
-      "Headless CMS / API",
+      "Headless CMS of integraties",
       "Geavanceerde animaties",
       "Performance-audit",
       "Meerdere revisierondes",
-      "6 maanden Care+ gratis",
+      "Uitgebreide support",
     ],
   },
 ];
 
-// ─── Industries ────────────────────────────────────────────────────────────
+export const INDUSTRIES_SECTION = {
+  eyebrow: "Sectoren",
+  title: "Geschikt voor meerdere branches",
+  sub:
+    "Pas deze starter eenvoudig aan voor dienstverleners, lokale bedrijven, niche merken en groeiende teams.",
+};
+
 export const INDUSTRIES = [
-  { icon: "👗", label: "Mode & Retail",        sub: "Webshops & lookbooks",       color: "var(--c-rose)"  },
-  { icon: "🚗", label: "Automotive",           sub: "Dealers & lease",             color: "var(--c-blue)"  },
-  { icon: "🏠", label: "Vastgoed",             sub: "Makelaars & ontwikkelaars",   color: "var(--c-amber)" },
-  { icon: "💪", label: "Health & Fitness",     sub: "Studios & coaches",           color: "var(--c-sage)"  },
-  { icon: "🍽️", label: "Horeca",               sub: "Restaurants & hotels",        color: "var(--c-rose)"  },
-  { icon: "⚖️", label: "Juridisch & Finance",  sub: "Kantoren & adviseurs",        color: "var(--c-blue)"  },
-  { icon: "🏗️", label: "Bouw & Ambacht",       sub: "Aannemers & installateurs",   color: "var(--c-amber)" },
-  { icon: "🎓", label: "Onderwijs & Coaching", sub: "Trainers & instituten",       color: "var(--c-sage)"  },
+  { icon: "MR", label: "Mode & Retail", sub: "Brand sites en webshops", color: "var(--c-rose)" },
+  { icon: "AU", label: "Automotive", sub: "Dealers en detailing", color: "var(--c-blue)" },
+  { icon: "VG", label: "Vastgoed", sub: "Makelaars en projecten", color: "var(--c-amber)" },
+  { icon: "HF", label: "Health & Fitness", sub: "Studios en coaches", color: "var(--c-sage)" },
+  { icon: "HR", label: "Horeca", sub: "Restaurants en hotels", color: "var(--c-rose)" },
+  { icon: "JF", label: "Juridisch & Finance", sub: "Kantoren en adviseurs", color: "var(--c-blue)" },
+  { icon: "BA", label: "Bouw & Ambacht", sub: "Aannemers en installateurs", color: "var(--c-amber)" },
+  { icon: "OC", label: "Onderwijs & Coaching", sub: "Trainers en instituten", color: "var(--c-sage)" },
 ];
 
-// ─── Process ───────────────────────────────────────────────────────────────
+export const PROCESS_SECTION = {
+  eyebrow: "Werkwijze",
+  title: "Van starter naar klantsite",
+  sub: "Een vaste aanpak maakt het sneller om nieuwe websites op te zetten zonder kwaliteit te verliezen.",
+};
+
 export interface ProcessStep {
-  n:        string;
-  title:    string;
-  color:    string;
-  desc:     string;
+  n: string;
+  title: string;
+  color: string;
+  desc: string;
   duration: string;
 }
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    n:        "01",
-    title:    "Intake",
-    color:    "var(--c-blue)",
-    desc:     "We bespreken jouw doelen, doelgroep en wensen in een gratis kennismaking. Geen verplichtingen.",
-    duration: "30 – 60 min",
+    n: "01",
+    title: "Merk invullen",
+    color: "var(--c-blue)",
+    desc: "Werk naam, contactinfo, navigatie en metadata bij in de site-config voor de nieuwe klant.",
+    duration: "30-60 min",
   },
   {
-    n:        "02",
-    title:    "Design",
-    color:    "var(--c-amber)",
-    desc:     "We ontwerpen een uniek design op maat. Jij geeft feedback, wij verfijnen tot het perfect is.",
-    duration: "3 – 5 dagen",
+    n: "02",
+    title: "Content aanpassen",
+    color: "var(--c-amber)",
+    desc: "Vervang headlines, diensten, sectoren en voorbeelden in de centrale contentlaag.",
+    duration: "1-2 dagen",
   },
   {
-    n:        "03",
-    title:    "Build",
-    color:    "var(--c-sage)",
-    desc:     "We bouwen jouw website met moderne technologie. Razendsnel, veilig en toekomstbestendig.",
-    duration: "1 – 4 weken",
+    n: "03",
+    title: "Design finetunen",
+    color: "var(--c-sage)",
+    desc: "Stem kleuren, beeldtaal en details af op het merk zonder de basisstructuur opnieuw op te bouwen.",
+    duration: "1-3 dagen",
   },
   {
-    n:        "04",
-    title:    "Lancering",
-    color:    "var(--c-rose)",
-    desc:     "We lanceren jouw website, zorgen voor de technische setup en staan klaar voor nazorg.",
-    duration: "1 – 2 dagen",
+    n: "04",
+    title: "Lanceren",
+    color: "var(--c-rose)",
+    desc: "Controleer de site, rond klantfeedback af en zet de nieuwe website live.",
+    duration: "1 dag",
   },
 ];
 
-// ─── Care+ ─────────────────────────────────────────────────────────────────
 export const CAREPLUS = {
-  eyebrow:  "Care+",
-  title:    "Wij houden jouw website gezond",
-  sub:      "Na de lancering verdient jouw website aandacht. Met Care+ zorgen Ricardo en Glen voor updates, beveiliging en ondersteuning — zodat jij je kunt focussen op je bedrijf.",
-  cta:      "Meer over Care+",
+  eyebrow: "Support",
+  title: "Ook bruikbaar als support-propositie",
+  sub:
+    "Deze sectie kan per klant worden ingezet voor onderhoud, support, hosting of een doorlopend optimalisatiepakket na livegang.",
+  cta: "Bespreek support",
   features: [
-    "Maandelijkse CMS- & plugin-updates",
-    "Uptime monitoring 24/7",
+    "Updates en onderhoud",
+    "Uptime monitoring",
     "Snelheidsoptimalisatie",
-    "SSL & beveiliging",
-    "1 uur aanpassingen per maand",
-    "Prioriteit support via WhatsApp",
+    "Beveiligingscontroles",
+    "Kleine contentwijzigingen",
+    "Snelle supportlijnen",
   ],
 };
 
-// ─── Showcase ──────────────────────────────────────────────────────────────
+export const SHOWCASE_SECTION = {
+  eyebrow: "Voorbeelden",
+  title: "Gebruik cases als inspiratie",
+  sub: "Vervang deze demo-projecten door echte klantcases zodra je de starter inzet.",
+};
+
 export interface ShowcaseItem {
-  name:   string;
+  name: string;
   sector: string;
-  desc:   string;
-  bg:     string;
+  desc: string;
+  bg: string;
   accent: string;
-  href?:  string;
+  href?: string;
 }
 
 export const SHOWCASE: ShowcaseItem[] = [
   {
-    name:   "Vestique",
-    sector: "Mode & Retail",
-    desc:   "Premium fashion webshop met lookbook-editor en realtime voorraad.",
-    bg:     "oklch(0.22 0.05 30)",
+    name: "Northline Studio",
+    sector: "Creative Services",
+    desc: "Merksite voor een boutique studio met duidelijke CTA's en sterke caseblokken.",
+    bg: "oklch(0.22 0.05 30)",
     accent: "var(--c-rose)",
   },
   {
-    name:   "AutoElite NL",
+    name: "Drive Detail",
     sector: "Automotive",
-    desc:   "Occasion-platform met AI-zoekfilter en financieringsmodule.",
-    bg:     "oklch(0.20 0.06 245)",
+    desc: "Servicegerichte site met prijspakketten, vertrouwen en eenvoudige lead capture.",
+    bg: "oklch(0.20 0.06 245)",
     accent: "var(--c-blue)",
   },
   {
-    name:   "De Lokale Kapper",
-    sector: "Health & Lifestyle",
-    desc:   "Boekingssite met online agenda, cadeaubonnen en Google Reviews.",
-    bg:     "oklch(0.21 0.05 155)",
+    name: "Oak & Stone",
+    sector: "Home Services",
+    desc: "Lokale bedrijfswebsite met focus op autoriteit, snelheid en offerte-aanvragen.",
+    bg: "oklch(0.21 0.05 155)",
     accent: "var(--c-sage)",
   },
 ];
 
-// ─── Contact ───────────────────────────────────────────────────────────────
-export const CONTACT_INFO = {
-  studio:    "Nederland\nRemote-first",
-  response:  "Binnen 1 werkdag\nMa – Vr",
-  werkgebied:"Heel Nederland\n& EU op aanvraag",
-  languages: "Nederlands\nEnglish\nEspañol",
-  email:     "info@glericstudio.nl",
+export const CONTACT_SECTION = {
+  eyebrow: "Contact",
+  title: "Start het volgende project",
+  sub: "Vertel kort voor welk type klantsite je deze starter wilt inzetten.",
+  successTitle: "Bericht ontvangen",
+  successSub: "We nemen binnen 1 werkdag contact op.",
+  optionsLegend: "Ik ben geinteresseerd in",
+  options: ["Starter", "Business", "Premium", "Redesign", "Support", "Anders"],
+  fields: {
+    name: "Naam",
+    company: "Bedrijf",
+    email: "E-mailadres",
+    message: "Bericht",
+  },
+  placeholders: {
+    name: "Jouw naam",
+    company: "Bedrijfsnaam (optioneel)",
+    email: "jouw@email.nl",
+    message: "Vertel iets over het project...",
+  },
+  submitLabel: "Verstuur aanvraag",
 };
 
-export const CONTACT_OPTIONS = [
-  "Starter",
-  "Business",
-  "Premium",
-  "Redesign",
-  "Alleen Care+",
-  "Anders",
-];
+export const CONTACT_INFO = {
+  studio: "Nederland\nRemote-first",
+  response: "Binnen 1 werkdag\nMa-Vr",
+  werkgebied: "Heel Nederland\nEn remote daarbuiten",
+  languages: "Nederlands\nEnglish",
+};

@@ -2,16 +2,16 @@
 
 import { SectionHeading } from "./SectionHeading";
 import { ServiceCard } from "./ServiceCard";
-import { SERVICES } from "@/lib/content";
+import { SERVICES, SERVICES_SECTION } from "@/lib/content";
 
 export function Services() {
   return (
     <section className="services" id="diensten">
       <div className="section-inner">
         <SectionHeading
-          eyebrow="Onze diensten"
-          title="Kies jouw pakket"
-          sub="Van een snelle Starter-site tot een volledig maatwerk platform — altijd met onze persoonlijke aanpak."
+          eyebrow={SERVICES_SECTION.eyebrow}
+          title={SERVICES_SECTION.title}
+          sub={SERVICES_SECTION.sub}
         />
 
         <div className="services__grid">

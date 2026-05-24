@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { TRUST_PILLS } from "@/lib/content";
+import { TRUST } from "@/lib/content";
 
 export function Trust() {
   const ref = useRef<HTMLDivElement>(null);
@@ -17,11 +17,11 @@ export function Trust() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          Waarom Gleric
+          {TRUST.eyebrow}
         </motion.p>
 
         <div className="trust__pills">
-          {TRUST_PILLS.map((pill, i) => (
+          {TRUST.pills.map((pill, i) => (
             <motion.div
               key={pill.text}
               className="trust__pill"

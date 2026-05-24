@@ -1,17 +1,17 @@
 "use client";
 
+import { PROCESS_SECTION, PROCESS_STEPS } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
 import { ProcessStep } from "./ProcessStep";
-import { PROCESS_STEPS } from "@/lib/content";
 
 export function Process() {
   return (
     <section className="process" id="process">
       <div className="section-inner">
         <SectionHeading
-          eyebrow="Werkwijze"
-          title="Van idee tot live"
-          sub="Een gestructureerd proces zodat jij altijd weet waar je aan toe bent."
+          eyebrow={PROCESS_SECTION.eyebrow}
+          title={PROCESS_SECTION.title}
+          sub={PROCESS_SECTION.sub}
         />
 
         <div className="process__steps">

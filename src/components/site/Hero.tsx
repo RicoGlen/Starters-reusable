@@ -17,47 +17,35 @@ function fadeUp(delay = 0) {
 export function Hero() {
   return (
     <section className="hero">
-      {/* background grain */}
       <div className="hero__grain" aria-hidden />
-
-      {/* radial glow accent */}
       <div className="hero__glow" aria-hidden />
-
-      {/* grid */}
       <div className="hero__grid" aria-hidden />
 
       <div className="hero__inner">
         <motion.div className="hero__content" {...fadeUp(0)}>
-
-          {/* eyebrow */}
           <motion.p className="eyebrow" {...fadeUp(0.05)}>
-            Premium Web Studio · Nederland
+            {HERO.eyebrow}
           </motion.p>
 
-          {/* headline */}
           <motion.h1 className="hero__headline" {...fadeUp(0.12)}>
-            {HERO.headline1}{" "}
-            <span className="hero__for">{HERO.headline2}</span>{" "}
+            {HERO.headline1} <span className="hero__for">{HERO.headline2}</span>{" "}
             <span className="hero-highlight">{HERO.headlineHighlight}</span>{" "}
             {HERO.headline3}
           </motion.h1>
 
-          {/* subtitle */}
           <motion.p className="hero__sub" {...fadeUp(0.2)}>
             {HERO.sub}
           </motion.p>
 
-          {/* bullets */}
           <motion.ul className="hero__bullets" {...fadeUp(0.28)}>
-            {HERO.bullets.map((b) => (
-              <li key={b} className="hero__bullet">
+            {HERO.bullets.map((bullet) => (
+              <li key={bullet} className="hero__bullet">
                 <CheckCircle2 size={15} className="hero__bullet-icon" aria-hidden />
-                {b}
+                {bullet}
               </li>
             ))}
           </motion.ul>
 
-          {/* CTAs */}
           <motion.div className="hero__ctas" {...fadeUp(0.36)}>
             <a href="#contact" className="btn btn--primary">
               {HERO.cta1}
@@ -67,7 +55,6 @@ export function Hero() {
               {HERO.cta2}
             </a>
           </motion.div>
-
         </motion.div>
       </div>
     </section>

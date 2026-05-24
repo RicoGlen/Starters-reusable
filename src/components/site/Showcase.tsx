@@ -1,17 +1,17 @@
 "use client";
 
+import { SHOWCASE, SHOWCASE_SECTION } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
 import { ShowcaseCard } from "./ShowcaseCard";
-import { SHOWCASE } from "@/lib/content";
 
 export function Showcase() {
   return (
     <section className="showcase" id="showcase">
       <div className="section-inner">
         <SectionHeading
-          eyebrow="Ons werk"
-          title="Recente projecten"
-          sub="Elk project vertelt een verhaal. Dit zijn er een paar van ons."
+          eyebrow={SHOWCASE_SECTION.eyebrow}
+          title={SHOWCASE_SECTION.title}
+          sub={SHOWCASE_SECTION.sub}
           centered
         />
 
